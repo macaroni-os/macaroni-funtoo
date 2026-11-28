@@ -1,0 +1,28 @@
+name: strata-bin
+version: 0.2.21
+category: app-ai
+requires:
+- name: glibc
+  version: '>=0'
+  category: sys-libs-2.2
+annotations:
+  subsets:
+    rules:
+      devel:
+      - ^/usr/include/
+      portage:
+      - ^/var/db/pkg/
+description: Strata Terminal and serving API for local AI (upstream binary)
+uri:
+- https://github.com/Niko1221/Strata
+license: MIT
+labels:
+  BDEPEND: virtual/pkgconfig
+  IUSE: amd64 arm64 systemd cuda12 cuda13 hip_rx6000 hip_rx7900 hip_rx9070 hip_halo
+    sycl arm64_cuda13
+  RDEPEND: sys-libs/glibc
+  emerge.packages: app-ai/strata-bin
+  kit: ai-kit
+  original.package.name: app-ai/strata-bin
+  original.package.slot: "0"
+  original.package.version: 0.2.21
