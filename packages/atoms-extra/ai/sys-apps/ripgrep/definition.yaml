@@ -1,0 +1,28 @@
+name: ripgrep
+version: 15.2.0
+category: sys-apps
+conflicts:
+- name: ripgrep-bin
+  version: '>=0'
+  category: sys-apps
+annotations:
+  subsets:
+    rules:
+      devel:
+      - ^/usr/include/
+      portage:
+      - ^/var/db/pkg/
+description: ripgrep recursively searches directories for a regex pattern while respecting
+  your gitignore
+uri:
+- https://github.com/BurntSushi/ripgrep
+license: Unlicense
+labels:
+  BDEPEND: '>=virtual/rust-1.37.0'
+  IUSE: debug
+  RDEPEND: '!sys-apps/ripgrep-bin'
+  emerge.packages: sys-apps/ripgrep
+  kit: dev-kit
+  original.package.name: sys-apps/ripgrep
+  original.package.slot: "0"
+  original.package.version: 15.2.0
