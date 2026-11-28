@@ -1,10 +1,18 @@
 name: codex
-version: 0.172.0
+version: 0.172.0+1
 category: app-ai
+use_flags:
+- -voice
 requires:
 - name: openssl
   version: '>=0'
   category: dev-libs
+- name: bubblewrap
+  version: '>=0'
+  category: sys-apps
+- name: ripgrep-bin
+  version: '>=0'
+  category: sys-apps
 conflicts:
 - name: codex-bin
   version: '>=0'
@@ -16,7 +24,7 @@ annotations:
       - ^/usr/include/
       portage:
       - ^/var/db/pkg/
-description: OpenAI's Codex CLI coding agent (built from sources)
+description: OpenAI's Codex CLI coding agent
 uri:
 - https://github.com/openai/codex
 license: Apache-2.0
