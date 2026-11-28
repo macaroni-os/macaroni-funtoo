@@ -136,6 +136,26 @@ artefacts:
     - app-forensics/osv-scanner
     - app-forensics/gitleaks
 
+- tree: packages/atoms-extra/tools2
+  uses:
+    disabled:
+      - apparmor
+      - dtrace
+      - firewalld
+      - iscsi-direct
+      - openvz
+      - rbd
+      - sasl
+      - selinux
+      - wireshark-plugins
+      - xen
+      - examples
+      - test
+  packages:
+    - app-emulation/libvirt
+    - app-emulation/libvirt-glib
+    - dev-python/libvirt-python
+
 include_layers:
 - layers/macaroni-mark-race11.yaml
 
