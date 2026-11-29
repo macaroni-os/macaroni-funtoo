@@ -97,12 +97,19 @@ artefacts:
     - app-ai/llama-cpp
 
 - tree: packages/atoms-extra/ai
+  uses:
+    disabled:
+      # disable codex USE because requires gstreamer
+      - voice
   packages:
     - app-ai/codex
     - app-ai/docker-agent
     - app-ai/docker-model
     - app-ai/opencode
     - app-ai/pi
+    - sys-apps/ripgrep
+    #- app-ai/strata
+    #- app-ai/maya
 
 - tree: packages/atoms-extra/ai
   mutations:
@@ -115,6 +122,9 @@ artefacts:
     - app-ai/claude-code-bin
     - app-ai/opencode-bin
     - app-ai/pi-bin
+    - sys-apps/ripgrep-bin
+    - app-ai/strata-bin
+
 
 include_layers:
 - layers/macaroni-mark-race11.yaml
