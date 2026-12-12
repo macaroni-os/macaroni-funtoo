@@ -24,11 +24,9 @@ prelude:
 - >-
   rm -rf /etc/passwd /etc/group /etc/passwd /etc/shadow &&
   entities merge -s /usr/share/macaroni/entities -a &&
-  entities list users &&
-  entities list groups &&
   export FEATURES="-collision-protect -sandbox -usersandbox -ipc-sandbox -pid-sandbox -network-sandbox" &&
   unset RELEASE &&
-  emerge -j $JOBS setuptools dev-python/setuptools-rust dev-python/trove-classifiers app-misc/jq-bin &&
+  emerge -j $JOBS setuptools dev-python/setuptools-rust dev-python/trove-classifiers app-misc/jq-bin ca-certificates linux-headers debian-headers &&
   emerge -j $JOBS @world -D --with-bdeps y -t -e &&
   emerge -t -j $JOBS -DN @world &&
   emerge -t -j $JOBS -D @world &&
