@@ -25,11 +25,12 @@ prelude:
 - >-
   eval 'mkdir -p /pkgdir/{{ .Values.name }}/lib/systemd/system/ || true' &&
   cp rsyslog.service /pkgdir/{{ .Values.name }}/lib/systemd/system/
+
 package_dir: /pkgdir/{{ .Values.name }}
 excludes:
 - ^/var/cache/portage/
 - ^/var/git/
 requires:
-- name: librdkafka
+- name: libdbi
   version: '>=0'
-  category: dev-libs
+  category: dev-db
