@@ -1,5 +1,5 @@
 name: portage
-version: 4.0.2+4
+version: 4.0.4
 category: sys-apps
 use_flags:
 - -build
@@ -49,24 +49,26 @@ uri:
 license: GPL-2.0
 labels:
   BDEPEND: python_targets_python3_10? ( dev-lang/python:3.10[bzip2(+),threads(+)]
-    ) python_targets_python3_7? ( dev-lang/python:3.7[bzip2(+),threads(+)] ) python_targets_python3_9?
-    ( dev-lang/python:3.9[bzip2(+),threads(+)] ) python_targets_python3_8? ( dev-lang/python:3.8[bzip2(+),threads(+)]
-    ) >=dev-lang/python-exec-2:=[python_targets_python3_10(-)?,python_targets_python3_7(-)?,python_targets_python3_9(-)?,python_targets_python3_8(-)?,-python_single_target_python3_10(-),-python_single_target_python3_7(-),-python_single_target_python3_9(-),-python_single_target_python3_8(-)]
-  DEPEND: '!build? ( python_targets_python3_10? ( dev-lang/python:3.10[ssl(+)] ) python_targets_python3_7?
-    ( dev-lang/python:3.7[ssl(+)] ) python_targets_python3_9? ( dev-lang/python:3.9[ssl(+)]
-    ) python_targets_python3_8? ( dev-lang/python:3.8[ssl(+)] ) ) app-arch/tar dev-lang/python-exec:2
-    sys-apps/sed sys-devel/patch'
-  IUSE: build +ipc +native-extensions xattr python_targets_python3_10 python_targets_python3_7
-    python_targets_python3_9 python_targets_python3_8
+    ) python_targets_python3_11? ( dev-lang/python:3.11[bzip2(+),threads(+)] ) python_targets_python3_7?
+    ( dev-lang/python:3.7[bzip2(+),threads(+)] ) python_targets_python3_9? ( dev-lang/python:3.9[bzip2(+),threads(+)]
+    ) python_targets_python3_8? ( dev-lang/python:3.8[bzip2(+),threads(+)] ) >=dev-lang/python-exec-2:=[python_targets_python3_10(-)?,python_targets_python3_11(-)?,python_targets_python3_7(-)?,python_targets_python3_9(-)?,python_targets_python3_8(-)?,-python_single_target_python3_10(-),-python_single_target_python3_11(-),-python_single_target_python3_7(-),-python_single_target_python3_9(-),-python_single_target_python3_8(-)]
+  DEPEND: '!build? ( python_targets_python3_10? ( dev-lang/python:3.10[ssl(+)] ) python_targets_python3_11?
+    ( dev-lang/python:3.11[ssl(+)] ) python_targets_python3_7? ( dev-lang/python:3.7[ssl(+)]
+    ) python_targets_python3_9? ( dev-lang/python:3.9[ssl(+)] ) python_targets_python3_8?
+    ( dev-lang/python:3.8[ssl(+)] ) ) app-arch/tar dev-lang/python-exec:2 sys-apps/sed
+    sys-devel/patch'
+  IUSE: build +ipc +native-extensions xattr python_targets_python3_10 python_targets_python3_11
+    python_targets_python3_7 python_targets_python3_9 python_targets_python3_8
   RDEPEND: app-arch/zstd app-arch/tar dev-lang/python-exec:2 sys-apps/findutils !build?
     ( sys-apps/sed app-shells/bash:0[readline] app-admin/eselect ) sys-apps/sandbox
     sys-apps/util-linux app-misc/pax-utils xattr? ( sys-apps/install-xattr ) python_targets_python3_10?
-    ( dev-lang/python:3.10[bzip2(+),threads(+)] ) python_targets_python3_7? ( dev-lang/python:3.7[bzip2(+),threads(+)]
-    ) python_targets_python3_9? ( dev-lang/python:3.9[bzip2(+),threads(+)] ) python_targets_python3_8?
-    ( dev-lang/python:3.8[bzip2(+),threads(+)] ) >=dev-lang/python-exec-2:=[python_targets_python3_10(-)?,python_targets_python3_7(-)?,python_targets_python3_9(-)?,python_targets_python3_8(-)?,-python_single_target_python3_10(-),-python_single_target_python3_7(-),-python_single_target_python3_9(-),-python_single_target_python3_8(-)]
+    ( dev-lang/python:3.10[bzip2(+),threads(+)] ) python_targets_python3_11? ( dev-lang/python:3.11[bzip2(+),threads(+)]
+    ) python_targets_python3_7? ( dev-lang/python:3.7[bzip2(+),threads(+)] ) python_targets_python3_9?
+    ( dev-lang/python:3.9[bzip2(+),threads(+)] ) python_targets_python3_8? ( dev-lang/python:3.8[bzip2(+),threads(+)]
+    ) >=dev-lang/python-exec-2:=[python_targets_python3_10(-)?,python_targets_python3_11(-)?,python_targets_python3_7(-)?,python_targets_python3_9(-)?,python_targets_python3_8(-)?,-python_single_target_python3_10(-),-python_single_target_python3_11(-),-python_single_target_python3_7(-),-python_single_target_python3_9(-),-python_single_target_python3_8(-)]
     virtual/tmpfiles
   emerge.packages: sys-apps/portage
   kit: portage-kit
   original.package.name: sys-apps/portage
   original.package.slot: "0"
-  original.package.version: 4.0.2
+  original.package.version: 4.0.4
