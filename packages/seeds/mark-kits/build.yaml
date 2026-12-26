@@ -18,16 +18,18 @@ prelude:
   anise repo disable mark macaroni-terragon macaroni-commons &&
   anise i -y --sync-repos repository/mark-dev repository/macaroni-commons-dev repository/macaroni-terragon-dev &&
   anise rm repository/macaroni-terragon repository/mark repository/macaroni-commons -y &&
+  cp /etc/ego.conf /tmp/ &&
   anise rm -y app-admin/ego --nodeps &&
   anise install -y --sync-repos
   dev-util/pkgs-checker app-misc/yq-go app-misc/jq system/luet-devkit app-admin/macaronictl
   mark-devkit app-admin/anise-portage-converter app-admin/entities --nodeps &&
   anise cleanup &&
+  cp /tmp/ego.conf /etc &&
   mv kits-versions / &&
   rm -rf /var/git/meta-repo/ &&
   mkdir -p /tmp/ && chmod a+rw /tmp &&
   sed -e 's|^release.*|release = {{ ( index .Values.labels "mark-release" ) }}|g' /etc/ego.conf  -i &&
-  ego sync &&
+  ego sync -j 4 &&
   ego profile arch x86-64bit &&
   ego profile build mark &&
   ego profile subarch generic_64 &&
