@@ -6,12 +6,6 @@ env:
 - LUET_PORTAGE_PKGFILES=1
 - FEATURES="-sandbox -usersandbox -ipc-sandbox -pid-sandbox -network-sandbox"
 prelude:
-# temporary patch
-- >-
-  cd /var/git/meta-repo/kits/core-server-kit/app-emulation/incus/ &&
-  rm incus-7.5.1.ebuild &&
-  wget https://raw.githubusercontent.com/macaroni-os/core-server-kit/refs/heads/mark-xl/app-emulation/incus/incus-7.5.1.ebuild &&
-  cd -
 - |
   eval 'mkdir -p /var/cache/portage/distfiles || true' && \
   chown portage:portage -R /var/cache/portage/ && \
